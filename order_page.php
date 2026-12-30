@@ -87,6 +87,7 @@ if (isset($_POST['submit'])) {
         customer_address = '$customer_address'
     ";
 
+<<<<<<< HEAD
     $res2 = mysqli_query($conn, $sql2);
     if ($res2 == true) {
 
@@ -125,6 +126,53 @@ if (isset($_POST['submit'])) {
             alert('Order failed');
         </script>";
     }
+=======
+    // $res2 = mysqli_query($conn, $sql2);
+
+    // if ($res2 == true) {
+    //     echo "<script>
+    //         alert('Order placed successfully');
+    //         window.location='foods.php';
+    //     </script>";
+    // } else {
+    //     echo "<script>
+    //         alert('Order failed');
+    //     </script>";
+    // }
+
+
+
+
+$res2 = mysqli_query($conn, $sql2);
+    if ($res2 == true) {
+
+    // Get the newly created order ID
+    $order_id = mysqli_insert_id($conn);
+
+    // Create a unique transaction ID for eSewa
+    $transaction_id = "TXN-" . date("YmdHis") . "-" . $order_id . "-" . rand(1000, 9999);
+
+    // Save transaction ID in database
+    $update_sql = "UPDATE tbl_order
+                   SET transaction_id='$transaction_id'
+                   WHERE id='$order_id'";
+
+    mysqli_query($conn, $update_sql);
+
+    // Go to payment page
+    header("Location: payment.php?order_id=$order_id&transaction_id=$transaction_id&amount=$total");
+    exit();
+
+} else {
+
+    echo "<script>
+        alert('Order failed');
+    </script>";
+
+}
+
+
+>>>>>>> 9d0811b (Update restaurant project README)
 }
 ?>
 
