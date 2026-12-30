@@ -87,14 +87,15 @@ if (isset($_POST['submit'])) {
         customer_address = '$customer_address'
     ";
 
-<<<<<<< HEAD
     $res2 = mysqli_query($conn, $sql2);
+
     if ($res2 == true) {
 
         // Get the newly created order ID
         $order_id = mysqli_insert_id($conn);
 
         if ($payment_method === 'esewa') {
+
             // Create a unique transaction ID for eSewa
             $transaction_id = "TXN-" . date("YmdHis") . "-" . $order_id . "-" . rand(1000, 9999);
 
@@ -108,7 +109,9 @@ if (isset($_POST['submit'])) {
             // Go to payment page
             header("Location: payment.php?order_id=$order_id&transaction_id=$transaction_id&amount=$total&payment_method=esewa");
             exit();
+
         } else {
+
             $cash_transaction = "CASH-" . date("YmdHis") . "-" . $order_id;
 
             $update_sql = "UPDATE tbl_order
@@ -118,15 +121,17 @@ if (isset($_POST['submit'])) {
             mysqli_query($conn, $update_sql);
 
             $_SESSION['order_success'] = "<div class='success'>Order placed successfully. Please pay cash on delivery.</div>";
+
             header("Location: " . SITEURL . "foods.php");
             exit();
         }
+
     } else {
         echo "<script>
             alert('Order failed');
         </script>";
     }
-=======
+
     // $res2 = mysqli_query($conn, $sql2);
 
     // if ($res2 == true) {
@@ -172,7 +177,7 @@ $res2 = mysqli_query($conn, $sql2);
 }
 
 
->>>>>>> 9d0811b (Update restaurant project README)
+
 }
 ?>
 
